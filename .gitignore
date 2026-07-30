@@ -1,0 +1,8 @@
+LOCAL_NO_SUBIR/
+database/*backup*.sql
+uploads/avatars/
+uploads/comments/
+uploads/episodes/
+uploads/banners/
+uploads/posters/
+uploads/themes/

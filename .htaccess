@@ -1,0 +1,18 @@
+# Configuración para servir archivos AVIF correctamente
+<IfModule mod_mime.c>
+    AddType image/avif .avif
+    AddType image/webp .webp
+</IfModule>
+
+# Forzar a que las imágenes se muestren en el navegador en lugar de descargarse
+<IfModule mod_headers.c>
+    <FilesMatch "\.(avif|webp|jpg|jpeg|png|gif)$">
+        Header set Content-Disposition inline
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+</IfModule>
